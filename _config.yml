@@ -1,0 +1,37 @@
+# ----------- CONFIGURABLE START -----------
+title:            "CHASM"
+description:      "Chasm - a generative interactive fiction text adventure"
+url:              https://chasm.run # Site url, without a slash at the end.
+signoff:          "atisharma" # Your name
+
+links:
+  - name:         /chasm  
+    url:          /
+    external:     false
+  - name:         /install
+    url:          /install
+    external:     false
+  - name:         /worlds
+    url:          /worlds
+    external:     false
+  - name:         /gameplay
+    url:          /gameplay
+    external:     false
+  - name:         /src
+    url:          https://github.com/atisharma/chasm
+    external:     true
+    
+theme_config:
+  back_home_text: "../back" # customize text for homepage link in post layout
+
+# ------------ CONFIGURABLE END ------------
+
+permalink:        /worlds/:title
+defaults:
+  - values:
+      layout: "default"
+
+exclude:
+  - README.md
+  - Minimal-neon.gemspec
+  - to-install-website.txt

@@ -1,0 +1,165 @@
+@charset "utf-8";
+@use "default_colors" as *;
+@use "code-highlight";
+
+@import url('https://fonts.googleapis.com/css?family=Playfair+Display:semibold,b,i|VT323:b');
+@import url('https://fonts.googleapis.com/css?family=IBM+Plex+Mono:ExtraLight,ExtraLight+Italic,Light,Light+Italic,400,500,600');
+@import url('https://fonts.googleapis.com/css?family=IBM+Plex+Serif:ExtraLight,ExtraLight+Italic,Light,Light+Italic,400,500,600,italic');
+
+$header-font: 'Playfair Display' !default;
+$body-font: 'IBM Plex Serif' !default;
+$code-font: 'IBM Plex Mono' !default;
+
+$header-color: $black !default;
+$body-background: $pale !default;
+$body-foreground: $cod-grey !default;
+$link-color: $cod-grey !default;
+$secondary-color: $dove-grey !default;
+$shadow-color: $dove-grey !default;
+
+$blockquote-color: $cod-grey !default;
+$blockquote-border: $black !default;
+$blockquote-background-color: $body-background !default;
+$code-color: $cod-grey !default;
+
+@mixin media-max-width($max-width) {
+    @media (max-width: $max-width) {
+        @content;
+    }
+}
+
+html, body {
+    margin: 20px 20px;
+    padding: 20px 20px ;
+    background-color: $body-background;
+    color: $body-foreground;
+    font-size: 21px;
+    line-height: 1.25;
+    font-family: $body-font, monospace;
+    font-weight: 400;
+}
+
+li {
+    line-height: 1.4 ;
+}
+
+header {
+    display:none;
+}
+
+.nav {
+    text-align: right;
+    float: right;
+    font-style: italic;
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    font-family: $header-font, monospace;
+    color: $header-color;
+    margin: 2em 0 20px;
+}
+
+dt {
+    font-style: italic;
+    font-weight: bold;
+}
+
+
+blockquote {
+    color: $blockquote-color;
+    background-color: $blockquote-background-color;
+    font-family: $code-font, monospace;
+    font-size: 1.0em;
+    padding: 0.5em 2em;
+    border-left: 2px dotted $blockquote-border;
+}
+
+pre {
+    background: $pale;
+    padding: 10px;
+    font-size: 1em;
+    color: $secondary-color;
+    border-radius: 2px;
+    word-wrap: normal;
+    overflow: auto;
+    overflow-y: hidden;
+}
+
+code {
+    font-family: $code-font, monospace;
+    color: $blockquote-color;
+    background-color: $blockquote-background-color;
+}
+
+code.highlighter-rouge {
+    color: $code-color;
+    padding: 0px 3px;
+    margin: 0px -3px;
+    border: none;
+    border-radius: 2px;
+}
+
+table {
+    width: 90%;
+    margin: 0 0 20px 0;
+}
+
+th {
+    text-align: left;
+    border-bottom: 1px dashed $secondary-color;
+    padding: 5px 10px;
+}
+
+td, .signoff {
+	margin: 10px 10px;
+    padding: 5px 10px;
+}
+
+hr {
+    height: 0;
+    border: 0;
+    border-bottom: 1px inset $secondary-color;
+    color: $secondary-color;
+}
+
+/* Buttons
+ */
+
+.btn {
+    display: inline-block;
+    background: -webkit-linear-gradient(top, rgba(40, 40, 40, 0.3), rgba(35, 35, 35, 0.3) 50%, rgba(10, 10, 10, 0.3) 50%, rgba(0, 0, 0, 0.3));
+    padding: 18px 28px;
+    border-radius: 75px;
+    border: 10px solid rgba(0, 0, 0, 0.7);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.7);
+    border-top: 2px solid rgba(0, 0, 0, 1);
+    color: rgba(255, 255, 255, 0.8);
+    font-family: $code-font, Monospace;
+    font-weight: bold;
+    font-size: 1.8em;
+    text-decoration: none;
+    text-align: center;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.75);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.btn:hover {
+    background: -webkit-linear-gradient(top, rgba(40, 40, 40, 0.6), rgba(35, 35, 35, 0.6) 50%, rgba(10, 10, 10, 0.8) 50%, rgba(0, 0, 0, 0.8));
+}
+
+a {
+    color: $link-color;
+    text-decoration: none;
+    font-style: italic;
+}
+
+
+.missing {
+	font-size: 2em;
+}
+
+.pagination {
+	align:center;
+}

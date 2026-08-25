@@ -1,0 +1,3 @@
+Run jekyll on the folder
+/devel/chasm.run
+and move the generated _site folder after fixing ownership.
